@@ -8,6 +8,7 @@ const userSchema = new mongoose.Schema(
     password: { type: String, required: true, select: false }, // hashed, hidden by default
     bio: { type: String, default: '', maxlength: 200 },
     avatar: { type: String, default: '' },
+    banner: { type: String, default: '' }, // the wide image behind the avatar
   },
   { timestamps: true }
 );

@@ -1,0 +1,8 @@
+{
+  "name": "yapp",
+  "private": true,
+  "scripts": {
+    "diff": "node dev.mjs",
+    "dev": "node dev.mjs"
+  }
+}

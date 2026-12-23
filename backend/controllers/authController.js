@@ -8,8 +8,8 @@ const SALT_ROUNDS = 12;
 // The token and the public user data that the frontend stores
 const createSession = (user) => {
   const token = jwt.sign({ id: user._id }, process.env.JWT_SECRET, { expiresIn: '1d' });
-  const { _id, name, username, email, bio, avatar } = user;
-  return { token, user: { _id, name, username, email, bio, avatar } };
+  const { _id, name, username, email, bio, avatar, banner } = user;
+  return { token, user: { _id, name, username, email, bio, avatar, banner } };
 };
 
 const register = async (req, res, next) => {

@@ -12,7 +12,13 @@ profile, chat, search and get notifications.
 
 ## How to run
 
-You need Node.js and a running MongoDB.
+You need Node.js and MongoDB installed. One command prepares and starts everything:
+
+```bash
+npm run diff
+```
+
+Or run each part by hand, with MongoDB already running:
 
 **Backend** (http://localhost:3000)
 
@@ -74,7 +80,7 @@ Every route except register and login needs `Authorization: Bearer <token>`.
 | POST | /api/auth/register | Create an account |
 | POST | /api/auth/login | Login |
 | GET | /api/users/:id | Get a profile |
-| PUT | /api/users/me | Edit my profile (name, bio, avatar) |
+| PUT | /api/users/me | Edit my profile (name, bio, avatar, banner) |
 | GET | /api/posts?page=1&limit=10&user=&tag= | Get posts, with pagination and filters |
 | POST | /api/posts | Create a post (content, tags, image) |
 | GET | /api/posts/:id | Get one post |

@@ -7,6 +7,7 @@
   --surface: #ffffff;
   --soft: #eceef1; /* inputs, received bubbles, hover */
   --heart: #d92c46;
+  --doodle: #1c1a14;
   --shadow: 0 2px 10px rgb(27 29 34 / 6%);
 
   --bs-body-bg: #f3f4f6;
@@ -23,6 +24,7 @@
   --surface: #1c1e24;
   --soft: #2a2d35;
   --heart: #ff7387;
+  --doodle: #eceef2;
   --shadow: none;
 
   --bs-body-bg: #121317;
@@ -182,9 +184,24 @@ a:hover {
   padding: 0.6rem 0;
 }
 
-.app-navbar .container,
-.app-layout {
-  max-width: 1000px;
+/* Logo on the left, search in the middle, buttons on the right.
+   The two sides are equal (1fr), so the search is exactly in the center */
+.navbar-row {
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 520px) 1fr;
+  align-items: center;
+  gap: 1rem;
+  padding: 0 1.5rem;
+}
+
+.navbar-logo {
+  justify-self: start;
+}
+
+.navbar-actions {
+  display: flex;
+  gap: 0.5rem;
+  justify-self: end;
 }
 
 .logo {
@@ -212,8 +229,6 @@ a:hover {
 
 .search-box {
   position: relative;
-  flex-grow: 1;
-  max-width: 420px;
 }
 
 .search-box svg {
@@ -228,18 +243,116 @@ a:hover {
   padding-left: 2.5rem;
 }
 
+/* Full width: the two sides are equal, so the posts are exactly in the center */
 .app-layout {
+  --side: clamp(230px, 19vw, 310px);
   display: grid;
-  grid-template-columns: 220px minmax(0, 1fr);
+  grid-template-columns: var(--side) minmax(0, 1fr) var(--side);
   gap: 2rem;
-  padding-top: 1.5rem;
-  padding-bottom: 3rem;
+  padding: 1.5rem 1.5rem 3rem;
 }
 
-.sidebar {
+.app-layout main {
+  width: 100%;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+/* The chat needs more space than the posts */
+.app-layout main:has(.messages) {
+  max-width: 1000px;
+}
+
+.sidebar,
+.right-side {
   position: sticky;
   top: 90px;
   align-self: start;
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  height: calc(100dvh - 90px);
+}
+
+/* ---------- Drawings ---------- */
+.graffiti {
+  display: block;
+  width: 100%;
+}
+
+/* The friends stand at the bottom of the left side */
+.crew {
+  display: block;
+  width: 100%;
+  max-height: 210px;
+  margin-top: auto;
+  padding: 1rem 0;
+}
+
+.doodles {
+  display: none;
+}
+
+.doodles svg {
+  position: fixed;
+  top: 90px;
+  z-index: -1;
+  height: calc(100dvh - 110px);
+  color: var(--bs-border-color);
+  pointer-events: none;
+}
+
+/* The middle of the empty space between the side and the posts */
+.doodles .left {
+  left: calc(50% - 350px - var(--empty) / 2);
+  transform: translateX(-50%);
+}
+
+.doodles .right {
+  right: calc(50% - 350px - var(--empty) / 2);
+  transform: translateX(50%) scaleY(-1);
+}
+
+@media (min-width: 1650px) {
+  .doodles {
+    --empty: calc(50vw - 350px - 310px - 1.5rem);
+    display: block;
+  }
+}
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.tag-list a {
+  max-width: 100%;
+  padding: 0.3rem 0.75rem;
+  border-radius: 10px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+  background-color: var(--soft);
+}
+
+/* No space for the drawing on short screens */
+@media (max-height: 640px) {
+  .crew {
+    display: none;
+  }
+}
+
+/* Tablets: only the menu and the posts */
+@media (max-width: 1099px) {
+  .app-layout {
+    grid-template-columns: 220px minmax(0, 1fr);
+  }
+
+  .right-side {
+    display: none;
+  }
 }
 
 /* My small card above the menu */
@@ -267,6 +380,7 @@ a:hover {
   margin-bottom: 0.5rem;
   border: 4px solid var(--surface);
   position: relative;
+  z-index: 1;
 }
 
 .my-card .text-truncate {
@@ -323,15 +437,29 @@ a:hover {
 
 /* On phones the side menu becomes a bar at the bottom */
 @media (max-width: 767px) {
+  .navbar-row {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 0.5rem;
+    padding: 0 0.75rem;
+  }
+
+  .navbar-actions {
+    gap: 0;
+  }
+
   .app-layout {
     display: block;
-    padding-top: 1rem;
-    padding-bottom: 6rem;
+    padding: 1rem 0.75rem 6rem;
+  }
+
+  .crew {
+    display: none;
   }
 
   /* sticky would put the bottom bar behind the posts */
   .sidebar {
     position: static;
+    height: auto;
   }
 
   .my-card {
@@ -381,12 +509,12 @@ a:hover {
 
 /* ---------- Profile ---------- */
 
-/* Yellow area with two speech bubbles, the shape of the logo */
+/* The banner. The default is two soft colors with a strong blur */
 .cover {
   position: relative;
   height: 150px;
   overflow: hidden;
-  background-color: #ffc42e;
+  background-color: var(--soft);
 }
 
 .cover::before,
@@ -398,24 +526,80 @@ a:hover {
   border-radius: 50% 50% 50% 12%;
 }
 
-.cover::before {
-  right: 8%;
-  top: -35%;
+.cover::before,
+.cover::after {
+  width: 55%;
   height: 130%;
-  aspect-ratio: 1;
-  background-color: #ffae1a;
+  opacity: 0.3;
+  filter: blur(36px);
+}
+
+.cover::before {
+  left: -8%;
+  top: -40%;
+  background-color: #93c5fd;
 }
 
 .cover::after {
-  right: 32%;
-  top: 45%;
-  height: 90%;
-  aspect-ratio: 1;
-  background-color: #ffdb7d;
+  right: -8%;
+  bottom: -40%;
+  background-color: #d3b4f5;
+}
+
+.cover img {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.banner-upload {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.4rem;
+}
+
+.banner-upload label,
+.banner-upload p {
+  margin: 0;
+  padding: 0.35rem 0.75rem;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  background-color: var(--surface);
+  box-shadow: 0 1px 6px rgb(0 0 0 / 25%); /* visible on a white banner too */
+}
+
+.banner-upload label {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  cursor: pointer;
+}
+
+.banner-upload label:hover {
+  background-color: var(--soft);
+}
+
+.banner-upload label:focus-within {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+}
+
+.banner-upload svg {
+  font-size: 1.15rem;
 }
 
 .profile-top {
   position: relative;
+  z-index: 1;
   display: flex;
   align-items: flex-end;
   justify-content: space-between;

@@ -5,6 +5,8 @@ import { TbBell, TbHome, TbMessageCircle } from "react-icons/tb";
 import api from "../api/api";
 import { notificationsSlice } from "../Redux/notificationsSlice";
 import Avatar from "./Avatar";
+import Cover from "./Cover";
+import { Crew } from "./Doodles";
 
 const SideMenu = () => {
   const user = useSelector((state) => state.auth.user);
@@ -28,7 +30,7 @@ const SideMenu = () => {
   return (
     <div className="sidebar">
       <Link to={`/profile/${user._id}`} className="card my-card">
-        <div className="cover"></div>
+        <Cover user={user} />
         <Avatar user={user} size={64} />
         <div className="fw-bold text-truncate">{user.name}</div>
         <div className="small text-secondary text-truncate">@{user.username}</div>
@@ -49,6 +51,7 @@ const SideMenu = () => {
           {unreadCount > 0 && <span className="count">{unreadCount}</span>}
         </NavLink>
       </nav>
+      <Crew />
     </div>
   );
 };

@@ -29,8 +29,8 @@ const Navbar = () => {
 
   return (
     <nav className="app-navbar sticky-top">
-      <div className="container d-flex align-items-center gap-2">
-        <Link to="/" className="me-md-4" aria-label="Yapp home">
+      <div className="navbar-row">
+        <Link to="/" className="navbar-logo" aria-label="Yapp home">
           <Logo />
         </Link>
         <form className="search-box" onSubmit={handleSearch}>
@@ -44,12 +44,12 @@ const Navbar = () => {
             onChange={(e) => setWord(e.target.value)}
           />
         </form>
-        <div className="ms-auto">
+        <div className="navbar-actions">
           <ThemeButton />
+          <button className="btn btn-icon" aria-label="Logout" onClick={handleLogout}>
+            <TbLogout />
+          </button>
         </div>
-        <button className="btn btn-icon" aria-label="Logout" onClick={handleLogout}>
-          <TbLogout />
-        </button>
       </div>
     </nav>
   );

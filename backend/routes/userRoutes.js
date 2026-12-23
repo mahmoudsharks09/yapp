@@ -9,7 +9,12 @@ const { updateProfileSchema } = require('../validation/userValidation');
 
 router.use(authenticateToken); // all the routes below need a token
 
-router.put('/me', upload.single('avatar'), validate(updateProfileSchema), userController.updateProfile);
+const profileImages = upload.fields([
+  { name: 'avatar', maxCount: 1 },
+  { name: 'banner', maxCount: 1 },
+]);
+
+router.put('/me', profileImages, validate(updateProfileSchema), userController.updateProfile);
 router.get('/:id', userController.getProfile);
 
 module.exports = router;

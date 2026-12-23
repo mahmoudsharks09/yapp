@@ -4,6 +4,8 @@ import { useSelector } from "react-redux";
 import api, { getErrorMessage } from "../api/api";
 import Avatar from "../Components/Avatar";
 import AvatarUpload from "../Components/AvatarUpload";
+import BannerUpload from "../Components/BannerUpload";
+import Cover from "../Components/Cover";
 import Loading from "../Components/Loading";
 import EditProfile from "../Components/EditProfile";
 import PostsList from "../Components/PostsList";
@@ -41,7 +43,7 @@ const Profile = () => {
   return (
     <>
       <div className="card mb-3">
-        <div className="cover"></div>
+        {isMe ? <BannerUpload user={user} onSaved={setUser} /> : <Cover user={user} />}
         <div className="card-body pt-0">
           <div className="profile-top">
             {isMe ? (

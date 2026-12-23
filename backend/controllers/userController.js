@@ -23,9 +23,12 @@ const updateProfile = async (req, res, next) => {
 
     user.name = req.body.name;
     user.bio = req.body.bio;
-    if (req.file) {
-      await deleteImage(user.avatar);
-      user.avatar = await saveImage(req.file, req.user.id);
+    // req.files is missing when the request has no images
+    for (const field of ['avatar', 'banner']) {
+      const file = req.files?.[field]?.[0];
+      if (!file) continue;
+      await deleteImage(user[field]);
+      user[field] = await saveImage(file, req.user.id);
     }
     await user.save();
 
