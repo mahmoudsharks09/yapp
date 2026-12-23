@@ -8,6 +8,8 @@ profile, chat, search and get notifications.
 - **Backend:** Node.js, Express, MongoDB, Mongoose, JWT, bcrypt, Joi, Multer, Nodemailer
 - **Frontend:** React (Vite), Redux Toolkit, React Router DOM, Axios, Bootstrap
 
+**Live site:** https://yapp-social.vercel.app
+
 ## How to run
 
 You need Node.js and a running MongoDB.
@@ -31,6 +33,17 @@ npm run dev
 
 Welcome emails are optional. Create a test account on https://ethereal.email and put its
 user and password in `backend/.env`. If they are empty the app works without emails.
+
+## Deployment
+
+The project is on Vercel as two projects, and the database is on MongoDB Atlas.
+
+| Vercel project | Folder | Environment variables |
+|---|---|---|
+| Backend | `backend` | `MONGO_URL`, `JWT_SECRET`, `FRONTEND_HOST` |
+| Frontend | `frontend` | `VITE_API_HOST` (the backend URL) |
+
+Vercel does not keep uploaded files, so the images are saved in MongoDB.
 
 ## Folders
 
