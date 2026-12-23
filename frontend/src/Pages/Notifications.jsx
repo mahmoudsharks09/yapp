@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
-import { TbBell, TbHeartFilled, TbMessageCircleFilled, TbSend } from "react-icons/tb";
+import { TbAt, TbBell, TbHeartFilled, TbMessageCircleFilled, TbSend, TbUserPlus } from "react-icons/tb";
 import api from "../api/api";
 import { notificationsSlice } from "../Redux/notificationsSlice";
 import Avatar from "../Components/Avatar";
@@ -11,12 +11,22 @@ const ICONS = {
   like: <TbHeartFilled />,
   comment: <TbMessageCircleFilled />,
   message: <TbSend />,
+  mention: <TbAt />,
+  follow: <TbUserPlus />,
 };
 
 const TEXTS = {
   like: "liked your post",
   comment: "commented on your post",
   message: "sent you a message",
+  mention: "mentioned you",
+  follow: "started following you",
+};
+
+const getLink = (item) => {
+  if (item.type === "message") return `/messages/${item.conversation}`;
+  if (item.type === "follow") return `/profile/${item.sender._id}`;
+  return `/posts/${item.post}`;
 };
 
 // The list itself is loaded by SideMenu every 10 seconds
@@ -47,7 +57,7 @@ const Notifications = () => {
       {items.length === 0 && (
         <Empty
           icon={TbBell}
-          text="No notifications yet. Likes, comments and messages will show up here."
+          text="No notifications yet. Likes, comments, mentions, follows and messages will show up here."
         />
       )}
       {items.length > 0 && (
@@ -55,9 +65,7 @@ const Notifications = () => {
           {items.map((item) => (
             <Link
               key={item._id}
-              to={
-                item.type === "message" ? `/messages/${item.conversation}` : `/posts/${item.post}`
-              }
+              to={getLink(item)}
               className="list-row"
               onClick={() => handleOpen(item._id)}
             >

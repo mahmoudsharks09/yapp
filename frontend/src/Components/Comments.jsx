@@ -5,6 +5,8 @@ import { TbSend } from "react-icons/tb";
 import api, { getErrorMessage } from "../api/api";
 import { postsSlice } from "../Redux/postsSlice";
 import Avatar from "./Avatar";
+import MentionInput from "./MentionInput";
+import MentionText from "./MentionText";
 
 const Comments = ({ postId }) => {
   const [comments, setComments] = useState([]);
@@ -41,20 +43,24 @@ const Comments = ({ postId }) => {
             <Link to={`/profile/${comment.user._id}`} className="fw-semibold text-body small">
               {comment.user.name}
             </Link>
-            <div dir="auto">{comment.text}</div>
+            <div dir="auto">
+              <MentionText text={comment.text} mentions={comment.mentions} />
+            </div>
           </div>
         </div>
       ))}
       <form className="d-flex gap-2" onSubmit={handleSubmit}>
-        <input
+        <MentionInput
+          as="input"
+          above
           type="text"
           className="form-control"
           dir="auto"
-          placeholder="Write a comment"
+          placeholder="Write a comment, @ to mention"
           aria-label="Comment"
           maxLength="500"
           value={text}
-          onChange={(e) => setText(e.target.value)}
+          onChange={setText}
           required
         />
         <button className="btn btn-primary" aria-label="Send comment">

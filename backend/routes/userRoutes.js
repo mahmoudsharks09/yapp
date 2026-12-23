@@ -15,6 +15,10 @@ const profileImages = upload.fields([
 ]);
 
 router.put('/me', profileImages, validate(updateProfileSchema), userController.updateProfile);
+router.get('/', userController.suggestUsers);
 router.get('/:id', userController.getProfile);
+router.put('/:id/follow', userController.toggleFollow);
+router.get('/:id/followers', userController.getFollowers);
+router.get('/:id/following', userController.getFollowing);
 
 module.exports = router;

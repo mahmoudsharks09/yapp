@@ -8,7 +8,7 @@ import Loading from "./Loading";
 import PostCard from "./PostCard";
 
 // All the posts, or the posts of one user if userId is sent
-const PostsList = ({ userId }) => {
+const PostsList = ({ userId, onDeleted }) => {
   const posts = useSelector((state) => state.posts.items);
   const dispatch = useDispatch();
   const [page, setPage] = useState(1);
@@ -47,7 +47,7 @@ const PostsList = ({ userId }) => {
         <Empty icon={TbMessages} text="No posts yet. New posts will show up here." />
       )}
       {posts.map((post) => (
-        <PostCard key={post._id} post={post} />
+        <PostCard key={post._id} post={post} onDeleted={onDeleted} />
       ))}
       {page < pages && (
         <button className="btn btn-soft w-100" onClick={() => setPage(page + 1)}>

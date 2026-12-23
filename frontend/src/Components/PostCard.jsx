@@ -7,8 +7,10 @@ import { postsSlice } from "../Redux/postsSlice";
 import timeAgo from "../utils/timeAgo";
 import Avatar from "./Avatar";
 import Comments from "./Comments";
+import MentionInput from "./MentionInput";
+import MentionText from "./MentionText";
 
-const PostCard = ({ post, openComments = false }) => {
+const PostCard = ({ post, openComments = false, onDeleted }) => {
   const user = useSelector((state) => state.auth.user);
   const dispatch = useDispatch();
   const [showComments, setShowComments] = useState(openComments);
@@ -47,7 +49,10 @@ const PostCard = ({ post, openComments = false }) => {
     if (!window.confirm("Delete this post?")) return;
     api
       .delete(`/posts/${post._id}`)
-      .then(() => dispatch(postsSlice.actions.deletePost(post._id)))
+      .then(() => {
+        dispatch(postsSlice.actions.deletePost(post._id));
+        onDeleted?.();
+      })
       .catch((err) => setError(getErrorMessage(err)));
   };
 
@@ -80,14 +85,14 @@ const PostCard = ({ post, openComments = false }) => {
 
       {editing ? (
         <form onSubmit={handleEdit} className="mb-2">
-          <textarea
+          <MentionInput
             className="form-control mb-2"
             rows="3"
             maxLength="1000"
             dir="auto"
             aria-label="Edit text"
             value={form.content}
-            onChange={(e) => setForm({ ...form, content: e.target.value })}
+            onChange={(content) => setForm({ ...form, content })}
             required
           />
           <input
@@ -105,7 +110,7 @@ const PostCard = ({ post, openComments = false }) => {
       ) : (
         <>
           <p className="post-text" dir="auto">
-            {post.content}
+            <MentionText text={post.content} mentions={post.mentions} />
           </p>
           <div>
             {post.tags.map((tag, index) => (

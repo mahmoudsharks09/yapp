@@ -3,7 +3,7 @@
 Full-Stack Social Media Platform.
 
 AMIT Learning final project. Users can register, write posts, like, comment, edit their
-profile, chat, search and get notifications.
+profile, follow and mention each other, chat, search and get notifications.
 
 - **Backend:** Node.js, Express, MongoDB, Mongoose, JWT, bcrypt, Joi, Multer, Nodemailer
 - **Frontend:** React (Vite), Redux Toolkit, React Router DOM, Axios, Bootstrap
@@ -79,7 +79,11 @@ Every route except register and login needs `Authorization: Bearer <token>`.
 |---|---|---|
 | POST | /api/auth/register | Create an account |
 | POST | /api/auth/login | Login |
-| GET | /api/users/:id | Get a profile |
+| GET | /api/users?q=word | Suggest users for a mention |
+| GET | /api/users/:id | Get a profile and its numbers (posts, followers, following) |
+| PUT | /api/users/:id/follow | Follow / unfollow |
+| GET | /api/users/:id/followers | People who follow this user |
+| GET | /api/users/:id/following | People this user follows |
 | PUT | /api/users/me | Edit my profile (name, bio, avatar, banner, removeBanner) |
 | GET | /api/posts?page=1&limit=10&user=&tag= | Get posts, with pagination and filters |
 | POST | /api/posts | Create a post (content, tags, image) |

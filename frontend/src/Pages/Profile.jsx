@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import { useSelector } from "react-redux";
 import api, { getErrorMessage } from "../api/api";
 import Avatar from "../Components/Avatar";
@@ -14,6 +14,8 @@ const Profile = () => {
   const { id } = useParams();
   const me = useSelector((state) => state.auth.user);
   const [user, setUser] = useState(null);
+  const [stats, setStats] = useState(null);
+  const [saving, setSaving] = useState(false); // the follow request is running
   const [editing, setEditing] = useState(false);
   const [error, setError] = useState("");
   const navigate = useNavigate();
@@ -24,11 +26,28 @@ const Profile = () => {
     setUser(null);
     setEditing(false);
     setError("");
+    let active = true;
     api
       .get(`/users/${id}`)
-      .then((res) => setUser(res.data.data.user))
-      .catch((err) => setError(getErrorMessage(err)));
+      .then((res) => {
+        if (!active) return;
+        setStats(res.data.data.stats);
+        setUser(res.data.data.user);
+      })
+      .catch((err) => active && setError(getErrorMessage(err)));
+    return () => {
+      active = false;
+    };
   }, [id]);
+
+  const handleFollow = () => {
+    setSaving(true);
+    api
+      .put(`/users/${id}/follow`)
+      .then((res) => setStats((old) => ({ ...old, ...res.data.data })))
+      .catch((err) => setError(getErrorMessage(err)))
+      .finally(() => setSaving(false));
+  };
 
   const handleMessage = () => {
     api
@@ -51,15 +70,24 @@ const Profile = () => {
             ) : (
               <Avatar user={user} size={112} />
             )}
-            {/* The owner can edit, the others can send a message */}
+            {/* The owner can edit, the others can follow and send a message */}
             {isMe ? (
               <button className="btn btn-soft" onClick={() => setEditing(!editing)}>
                 Edit profile
               </button>
             ) : (
-              <button className="btn btn-primary" onClick={handleMessage}>
-                Message
-              </button>
+              <div className="d-flex gap-2">
+                <button
+                  className={stats.isFollowing ? "btn btn-soft" : "btn btn-primary"}
+                  disabled={saving}
+                  onClick={handleFollow}
+                >
+                  {stats.isFollowing ? "Unfollow" : "Follow"}
+                </button>
+                <button className="btn btn-soft" onClick={handleMessage}>
+                  Message
+                </button>
+              </div>
             )}
           </div>
           <h1 className="page-title fs-4 mb-0">{user.name}</h1>
@@ -69,6 +97,17 @@ const Profile = () => {
               {user.bio}
             </p>
           )}
+          <div className="profile-stats">
+            <span>
+              <strong>{stats.posts}</strong> {stats.posts === 1 ? "Post" : "Posts"}
+            </span>
+            <Link to={`/profile/${id}/followers`}>
+              <strong>{stats.followers}</strong> {stats.followers === 1 ? "Follower" : "Followers"}
+            </Link>
+            <Link to={`/profile/${id}/following`}>
+              <strong>{stats.following}</strong> Following
+            </Link>
+          </div>
           {isMe && !user.avatar && (
             <p className="text-secondary mb-0 mt-2">Press the camera to add your picture.</p>
           )}
@@ -85,7 +124,11 @@ const Profile = () => {
         </div>
       </div>
       {/* key: load the posts again for another profile, or when the name or picture changes */}
-      <PostsList key={id + user.name + user.avatar} userId={id} />
+      <PostsList
+        key={id + user.name + user.avatar}
+        userId={id}
+        onDeleted={() => setStats((old) => ({ ...old, posts: old.posts - 1 }))}
+      />
     </>
   );
 };

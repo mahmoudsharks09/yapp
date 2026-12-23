@@ -1,5 +1,6 @@
 const User = require('../models/userModel');
 const Post = require('../models/postModel');
+const escapeRegex = require('../utils/escapeRegex');
 
 // GET /api/search?q=word
 const search = async (req, res, next) => {
@@ -9,9 +10,7 @@ const search = async (req, res, next) => {
       return res.status(400).jsend.fail({ message: 'Write something to search for' });
     }
 
-    // Escape special characters so they are searched as normal text
-    const safeText = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    const match = { $regex: safeText, $options: 'i' };
+    const match = { $regex: escapeRegex(q), $options: 'i' };
 
     const users = await User.find({ $or: [{ name: match }, { username: match }] })
       .select('name username avatar')
@@ -19,7 +18,10 @@ const search = async (req, res, next) => {
     const posts = await Post.find({ $or: [{ content: match }, { tags: match }] })
       .sort({ createdAt: -1 })
       .limit(20)
-      .populate('user', 'name username avatar');
+      .populate([
+        { path: 'user', select: 'name username avatar' },
+        { path: 'mentions', select: 'username' },
+      ]);
 
     res.jsend.success({ users, posts });
   } catch (err) {

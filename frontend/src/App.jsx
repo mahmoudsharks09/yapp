@@ -6,6 +6,7 @@ import Login from "./Pages/Login";
 import Register from "./Pages/Register";
 import Home from "./Pages/Home";
 import Profile from "./Pages/Profile";
+import Follows from "./Pages/Follows";
 import SinglePost from "./Pages/SinglePost";
 import Search from "./Pages/Search";
 import Messages from "./Pages/Messages";
@@ -29,6 +30,8 @@ function App() {
       <Route element={<ProtectedLayout />}>
         <Route path="/" element={<Home />} />
         <Route path="/profile/:id" element={<Profile />} />
+        <Route path="/profile/:id/followers" element={<Follows type="followers" />} />
+        <Route path="/profile/:id/following" element={<Follows type="following" />} />
         <Route path="/posts/:id" element={<SinglePost />} />
         <Route path="/search/:word" element={<Search />} />
         <Route path="/messages" element={<Messages />} />

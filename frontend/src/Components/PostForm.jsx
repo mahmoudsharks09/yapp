@@ -4,6 +4,7 @@ import { TbHash, TbPhoto, TbX } from "react-icons/tb";
 import api, { getErrorMessage, IMAGE_TYPES } from "../api/api";
 import { postsSlice } from "../Redux/postsSlice";
 import Avatar from "./Avatar";
+import MentionInput from "./MentionInput";
 import Toast from "./Toast";
 
 const PostForm = () => {
@@ -58,7 +59,7 @@ const PostForm = () => {
       {posted && <Toast text="Your post is live!" onClose={closeToast} />}
       <Avatar user={user} size={48} />
       <div className="post-fields">
-        <textarea
+        <MentionInput
           className="form-control post-input"
           rows="1"
           maxLength="1000"
@@ -66,7 +67,7 @@ const PostForm = () => {
           placeholder="Type something new here..."
           aria-label="Post text"
           value={post.content}
-          onChange={(e) => setPost({ ...post, content: e.target.value })}
+          onChange={(content) => setPost({ ...post, content })}
           required
         />
 

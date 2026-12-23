@@ -3,9 +3,14 @@ const Comment = require('../models/commentModel');
 const Notification = require('../models/notificationModel');
 const createNotification = require('../utils/createNotification');
 const { saveImage, deleteImage } = require('../utils/imageStore');
+const { findMentions, notifyMentions } = require('../utils/mentions');
 const { filterSchema } = require('../validation/postValidation');
 
-const USER_FIELDS = 'name username avatar';
+// The writer, and the usernames of the mentioned people
+const PEOPLE = [
+  { path: 'user', select: 'name username avatar' },
+  { path: 'mentions', select: 'username' },
+];
 
 // "Node, #React" => ["node", "react"]
 const parseTags = (tags) =>
@@ -31,7 +36,7 @@ const getPosts = async (req, res, next) => {
       .sort({ createdAt: -1 })
       .skip((page - 1) * limit)
       .limit(limit)
-      .populate('user', USER_FIELDS);
+      .populate(PEOPLE);
     const total = await Post.countDocuments(filter);
 
     res.jsend.success({ posts, page, pages: Math.ceil(total / limit), total });
@@ -42,7 +47,7 @@ const getPosts = async (req, res, next) => {
 
 const getPost = async (req, res, next) => {
   try {
-    const post = await Post.findById(req.params.id).populate('user', USER_FIELDS);
+    const post = await Post.findById(req.params.id).populate(PEOPLE);
     if (!post) {
       return res.status(404).jsend.fail({ message: 'Post not found' });
     }
@@ -54,13 +59,16 @@ const getPost = async (req, res, next) => {
 
 const createPost = async (req, res, next) => {
   try {
+    const mentions = await findMentions(req.body.content);
     const post = await Post.create({
       user: req.user.id,
       content: req.body.content,
+      mentions,
       tags: parseTags(req.body.tags),
       image: req.file ? await saveImage(req.file, req.user.id) : '',
     });
-    await post.populate('user', USER_FIELDS);
+    await notifyMentions({ mentions, sender: req.user.id, post: post._id });
+    await post.populate(PEOPLE);
     res.status(201).jsend.success({ post });
   } catch (err) {
     next(err);
@@ -77,10 +85,14 @@ const updatePost = async (req, res, next) => {
       return res.status(403).jsend.fail({ message: 'You can only edit your own posts' });
     }
 
+    const oldMentions = [...post.mentions];
+    const mentions = await findMentions(req.body.content);
     post.content = req.body.content;
+    post.mentions = mentions;
     post.tags = parseTags(req.body.tags);
     await post.save();
-    await post.populate('user', USER_FIELDS);
+    await notifyMentions({ mentions, sender: req.user.id, post: post._id, skip: oldMentions });
+    await post.populate(PEOPLE);
     res.jsend.success({ post });
   } catch (err) {
     next(err);
@@ -140,7 +152,7 @@ const getComments = async (req, res, next) => {
   try {
     const comments = await Comment.find({ post: req.params.id })
       .sort({ createdAt: 1 })
-      .populate('user', USER_FIELDS);
+      .populate(PEOPLE);
     res.jsend.success({ comments });
   } catch (err) {
     next(err);
@@ -154,10 +166,12 @@ const addComment = async (req, res, next) => {
       return res.status(404).jsend.fail({ message: 'Post not found' });
     }
 
+    const mentions = await findMentions(req.body.text);
     const comment = await Comment.create({
       post: post._id,
       user: req.user.id,
       text: req.body.text,
+      mentions,
     });
     await Post.updateOne({ _id: post._id }, { $inc: { commentsCount: 1 } });
     await createNotification({
@@ -166,8 +180,10 @@ const addComment = async (req, res, next) => {
       type: 'comment',
       post: post._id,
     });
+    // The owner of the post already got the comment notification
+    await notifyMentions({ mentions, sender: req.user.id, post: post._id, skip: [post.user] });
 
-    await comment.populate('user', USER_FIELDS);
+    await comment.populate(PEOPLE);
     res.status(201).jsend.success({ comment });
   } catch (err) {
     next(err);
