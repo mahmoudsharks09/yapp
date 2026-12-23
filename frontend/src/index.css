@@ -1,0 +1,1020 @@
+/* ---------- Colors ---------- */
+:root {
+  --accent: #ffc42e;
+  --accent-hover: #f5b30f;
+  --on-accent: #1c1a14; /* text on the accent color */
+  --link: #855400;
+  --surface: #ffffff;
+  --soft: #eceef1; /* inputs, received bubbles, hover */
+  --heart: #d92c46;
+  --shadow: 0 2px 10px rgb(27 29 34 / 6%);
+
+  --bs-body-bg: #f3f4f6;
+  --bs-body-color: #1b1d22;
+  --bs-secondary-color: #5a5f6a;
+  --bs-border-color: #dfe2e7;
+  --bs-body-font-family: "Alexandria Variable", sans-serif;
+  --bs-body-font-size: 0.9375rem;
+  --bs-body-line-height: 1.6;
+}
+
+[data-bs-theme="dark"] {
+  --link: #ffcf57;
+  --surface: #1c1e24;
+  --soft: #2a2d35;
+  --heart: #ff7387;
+  --shadow: none;
+
+  --bs-body-bg: #121317;
+  --bs-body-color: #eceef2;
+  --bs-secondary-color: #a3a8b4;
+  --bs-border-color: #30333c;
+}
+
+/* ---------- General ---------- */
+body {
+  caret-color: var(--link);
+  scrollbar-color: var(--bs-secondary-color) transparent;
+}
+
+::selection {
+  background-color: var(--accent);
+  color: var(--on-accent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+}
+
+a {
+  color: var(--link);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--link);
+  text-decoration: underline;
+}
+
+.text-secondary {
+  color: var(--bs-secondary-color) !important;
+}
+
+.text-danger {
+  color: var(--heart) !important;
+}
+
+.page-title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.section-title {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 1.75rem 0 0.75rem;
+}
+
+.card {
+  --bs-card-bg: var(--surface);
+  --bs-card-border-width: 0;
+  --bs-card-border-radius: 16px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  --bs-card-spacer-x: 1.25rem;
+  --bs-card-spacer-y: 1.25rem;
+}
+
+/* ---------- Buttons and inputs ---------- */
+.btn {
+  --bs-btn-border-radius: 10px;
+  --bs-btn-font-weight: 600;
+  --bs-btn-font-size: 0.9rem;
+  --bs-btn-padding-y: 0.55rem;
+  --bs-btn-padding-x: 1.1rem;
+}
+
+.btn-primary {
+  --bs-btn-color: var(--on-accent);
+  --bs-btn-bg: var(--accent);
+  --bs-btn-border-color: var(--accent);
+  --bs-btn-hover-color: var(--on-accent);
+  --bs-btn-hover-bg: var(--accent-hover);
+  --bs-btn-hover-border-color: var(--accent-hover);
+  --bs-btn-active-color: var(--on-accent);
+  --bs-btn-active-bg: var(--accent-hover);
+  --bs-btn-active-border-color: var(--accent-hover);
+  --bs-btn-disabled-color: var(--on-accent);
+  --bs-btn-disabled-bg: var(--accent);
+  --bs-btn-disabled-border-color: var(--accent);
+}
+
+.btn-soft {
+  --bs-btn-color: var(--bs-body-color);
+  --bs-btn-bg: var(--soft);
+  --bs-btn-hover-color: var(--bs-body-color);
+  --bs-btn-hover-bg: var(--bs-border-color);
+  --bs-btn-active-color: var(--bs-body-color);
+  --bs-btn-active-bg: var(--bs-border-color);
+  --bs-btn-border-color: transparent;
+  --bs-btn-hover-border-color: transparent;
+  --bs-btn-active-border-color: transparent;
+}
+
+/* Buttons with an icon only */
+.btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  font-size: 1.3rem;
+  color: var(--bs-secondary-color);
+}
+
+.btn-icon:hover {
+  color: var(--bs-body-color);
+  background-color: var(--soft);
+}
+
+.form-control,
+.form-control:focus {
+  color: var(--bs-body-color);
+  background-color: var(--soft);
+  border-radius: 10px;
+  padding: 0.6rem 0.9rem;
+}
+
+.form-control {
+  border-color: transparent;
+}
+
+.form-control:focus {
+  border-color: var(--link);
+  box-shadow: none;
+}
+
+.form-control::placeholder {
+  color: var(--bs-secondary-color);
+  opacity: 1;
+}
+
+.form-label {
+  font-weight: 500;
+}
+
+.form-label .form-control {
+  margin-top: 0.35rem;
+}
+
+/* ---------- Layout ---------- */
+.app-navbar a:hover {
+  text-decoration: none;
+}
+
+.app-navbar {
+  background-color: var(--surface);
+  border-bottom: 1px solid var(--bs-border-color);
+  padding: 0.6rem 0;
+}
+
+.app-navbar .container,
+.app-layout {
+  max-width: 1000px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--bs-body-color);
+}
+
+.logo svg {
+  width: 36px;
+  height: 36px;
+}
+
+.logo-bubble {
+  fill: #ffc42e;
+}
+
+.logo-face {
+  fill: #1c1a14;
+}
+
+.search-box {
+  position: relative;
+  flex-grow: 1;
+  max-width: 420px;
+}
+
+.search-box svg {
+  position: absolute;
+  top: 50%;
+  left: 0.9rem;
+  transform: translateY(-50%);
+  color: var(--bs-secondary-color);
+}
+
+.search-box .form-control {
+  padding-left: 2.5rem;
+}
+
+.app-layout {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 2rem;
+  padding-top: 1.5rem;
+  padding-bottom: 3rem;
+}
+
+.sidebar {
+  position: sticky;
+  top: 90px;
+  align-self: start;
+}
+
+/* My small card above the menu */
+.my-card {
+  align-items: center;
+  margin-bottom: 1rem;
+  padding: 0 1rem 1rem;
+  color: var(--bs-body-color);
+  text-align: center;
+}
+
+.my-card:hover {
+  color: var(--bs-body-color);
+  text-decoration: none;
+}
+
+.my-card .cover {
+  align-self: stretch;
+  height: 64px;
+  margin: 0 -1rem;
+}
+
+.my-card .avatar {
+  margin-top: -32px;
+  margin-bottom: 0.5rem;
+  border: 4px solid var(--surface);
+  position: relative;
+}
+
+.my-card .text-truncate {
+  max-width: 100%;
+}
+
+.side-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.side-menu a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.7rem 0.9rem;
+  border-radius: 12px;
+  font-weight: 500;
+  color: var(--bs-body-color);
+}
+
+.side-menu a:hover {
+  background-color: var(--soft);
+  text-decoration: none;
+}
+
+.side-menu a.active {
+  background-color: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+}
+
+.side-menu svg {
+  font-size: 1.4rem;
+}
+
+.count {
+  min-width: 22px;
+  padding: 0 6px;
+  border-radius: 11px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 22px;
+  text-align: center;
+  color: #fff;
+  background-color: #c9243e;
+}
+
+.side-menu .count {
+  margin-left: auto;
+}
+
+/* On phones the side menu becomes a bar at the bottom */
+@media (max-width: 767px) {
+  .app-layout {
+    display: block;
+    padding-top: 1rem;
+    padding-bottom: 6rem;
+  }
+
+  /* sticky would put the bottom bar behind the posts */
+  .sidebar {
+    position: static;
+  }
+
+  .my-card {
+    display: none;
+  }
+
+  .side-menu {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    flex-direction: row;
+    justify-content: space-around;
+    padding: 0.4rem;
+    background-color: var(--surface);
+    border-top: 1px solid var(--bs-border-color);
+  }
+
+  .side-menu a {
+    padding: 0.6rem 1.2rem;
+  }
+
+  .side-menu .label,
+  .app-navbar .logo-name {
+    display: none;
+  }
+
+  .side-menu .count {
+    position: absolute;
+    top: 0;
+    right: 0.4rem;
+  }
+}
+
+/* ---------- Avatar ---------- */
+.avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: 50%;
+  object-fit: cover;
+  font-weight: 600;
+  color: #1c1a14;
+}
+
+/* ---------- Profile ---------- */
+
+/* Yellow area with two speech bubbles, the shape of the logo */
+.cover {
+  position: relative;
+  height: 150px;
+  overflow: hidden;
+  background-color: #ffc42e;
+}
+
+.cover::before,
+.cover::after,
+.auth-side::before,
+.auth-side::after {
+  content: "";
+  position: absolute;
+  border-radius: 50% 50% 50% 12%;
+}
+
+.cover::before {
+  right: 8%;
+  top: -35%;
+  height: 130%;
+  aspect-ratio: 1;
+  background-color: #ffae1a;
+}
+
+.cover::after {
+  right: 32%;
+  top: 45%;
+  height: 90%;
+  aspect-ratio: 1;
+  background-color: #ffdb7d;
+}
+
+.profile-top {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-top: -56px;
+  margin-bottom: 0.75rem;
+}
+
+.profile-top .avatar {
+  border: 5px solid var(--surface);
+}
+
+.avatar-upload {
+  position: relative;
+  display: inline-block;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.avatar-upload.loading {
+  opacity: 0.5;
+}
+
+.avatar-upload:focus-within {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+}
+
+.avatar-camera {
+  position: absolute;
+  right: 0;
+  bottom: 2px;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 3px solid var(--surface);
+  border-radius: 50%;
+  font-size: 1.2rem;
+  color: var(--on-accent);
+  background-color: var(--accent);
+}
+
+.avatar-upload:hover .avatar-camera {
+  background-color: var(--accent-hover);
+}
+
+/* ---------- Posts ---------- */
+/* The picture, the text box and the tags box all have the same height (48px) */
+.post-form {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  gap: 0.75rem;
+}
+
+.post-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.post-fields .form-control {
+  min-height: 48px;
+}
+
+/* The text box grows with the text */
+.post-input {
+  field-sizing: content;
+  max-height: 240px;
+  resize: none;
+}
+
+.post-text {
+  margin-bottom: 0.5rem;
+  font-size: 1rem;
+  line-height: 1.75;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.post-image {
+  display: block;
+  width: 100%;
+  max-height: 480px;
+  object-fit: contain;
+  border-radius: 12px;
+  background-color: var(--soft);
+}
+
+/* The photo touches the sides of the card */
+.post-photo {
+  display: block;
+  margin: 1rem calc(-1 * var(--bs-card-spacer-x)) 0;
+  background-color: var(--soft);
+}
+
+.post-photo img {
+  display: block;
+  width: 100%;
+  max-height: 520px;
+  object-fit: cover;
+}
+
+.post-photo.full img {
+  max-height: none;
+}
+
+.tag {
+  margin-right: 0.75rem;
+  font-weight: 500;
+}
+
+.post-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.7rem;
+  border: 0;
+  border-radius: 10px;
+  color: var(--bs-secondary-color);
+  background-color: transparent;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.post-action:hover {
+  background-color: var(--soft);
+}
+
+.post-action svg {
+  font-size: 1.35rem;
+}
+
+.post-action.liked {
+  color: var(--heart);
+}
+
+.post-action.liked svg {
+  animation: pop 250ms ease-out;
+}
+
+@keyframes pop {
+  40% {
+    transform: scale(1.35);
+  }
+}
+
+/* ---------- Toast ---------- */
+.app-toast {
+  position: fixed;
+  top: 84px;
+  left: 50%;
+  z-index: 1100;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.8rem 1.25rem;
+  border-radius: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--bs-body-bg);
+  background-color: var(--bs-body-color);
+  box-shadow: 0 10px 28px rgb(0 0 0 / 22%);
+  transform: translateX(-50%);
+  animation: toast-in 300ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.app-toast svg {
+  font-size: 1.4rem;
+  color: #35b37e;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -16px);
+  }
+}
+
+/* ---------- Lists (people, chats, notifications) ---------- */
+.list-row {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.8rem 1rem;
+  border-radius: 12px;
+  color: var(--bs-body-color);
+}
+
+.list-row:hover {
+  color: var(--bs-body-color);
+  background-color: var(--soft);
+  text-decoration: none;
+}
+
+.list-row.active {
+  background-color: var(--soft);
+}
+
+/* A small icon on the picture shows the notification type */
+.notification-avatar {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.notification-avatar > span:last-child {
+  position: absolute;
+  right: -4px;
+  bottom: -4px;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--surface);
+  border-radius: 50%;
+  font-size: 0.8rem;
+  color: #fff;
+  background-color: #1f7a5c;
+}
+
+.notification-avatar.like > span:last-child {
+  background-color: #c9243e;
+}
+
+.notification-avatar.message > span:last-child {
+  background-color: #2563b8;
+}
+
+.dot {
+  flex-shrink: 0;
+  width: 10px;
+  height: 10px;
+  margin-left: auto;
+  border-radius: 50%;
+  background-color: var(--accent);
+}
+
+.empty {
+  padding: 3rem 1rem;
+  text-align: center;
+  color: var(--bs-secondary-color);
+}
+
+.empty svg {
+  display: block;
+  margin: 0 auto 0.75rem;
+  font-size: 2.5rem;
+}
+
+/* ---------- Messages ---------- */
+.messages {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  height: calc(100dvh - 140px);
+  min-height: 380px;
+  overflow: hidden;
+}
+
+.messages-list {
+  padding: 0.75rem;
+  overflow-y: auto;
+  border-right: 1px solid var(--bs-border-color);
+}
+
+.chat {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.chat-box {
+  flex-grow: 1;
+  padding: 1.25rem;
+  overflow-y: auto;
+}
+
+.bubble {
+  width: fit-content;
+  max-width: 80%;
+  margin-bottom: 0.5rem;
+  padding: 0.55rem 0.95rem;
+  border-radius: 16px;
+  overflow-wrap: anywhere;
+}
+
+.bubble.sender {
+  margin-left: auto;
+  border-bottom-right-radius: 4px;
+  color: var(--on-accent);
+  background-color: var(--accent);
+}
+
+.bubble.receiver {
+  border-bottom-left-radius: 4px;
+  background-color: var(--soft);
+}
+
+/* On phones show the list or the chat, not both */
+@media (max-width: 767px) {
+  .messages {
+    display: block;
+    height: calc(100dvh - 165px);
+  }
+
+  .messages-list {
+    height: 100%;
+    border-right: 0;
+  }
+
+  .chat {
+    height: 100%;
+  }
+
+  .messages.chat-open .messages-list,
+  .messages:not(.chat-open) .chat {
+    display: none;
+  }
+}
+
+/* ---------- Login and register ---------- */
+.auth {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  min-height: 100dvh;
+}
+
+.auth-side {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 2.5rem 3rem;
+  overflow: hidden;
+  color: #1c1a14;
+  background-color: #ffc42e;
+}
+
+.auth-side::before {
+  right: -14%;
+  top: -14%;
+  width: 60%;
+  aspect-ratio: 1;
+  background-color: #ffae1a;
+}
+
+.auth-side::after {
+  left: -12%;
+  bottom: -22%;
+  width: 52%;
+  aspect-ratio: 1;
+  background-color: #ffd361;
+}
+
+.auth-side > * {
+  position: relative;
+  z-index: 1;
+}
+
+.auth-side .logo {
+  font-size: 1.7rem;
+  color: #1c1a14;
+}
+
+/* On the yellow side the logo colors are switched */
+.auth-side .logo-bubble {
+  fill: #1c1a14;
+}
+
+.auth-side .logo-face {
+  fill: #ffc42e;
+}
+
+.auth-side h2 {
+  max-width: 13ch;
+  margin: 0;
+  font-size: 2.6rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+/* The mascot with the messages around it */
+.auth-scene {
+  align-self: center;
+  width: min(100%, 440px);
+  padding: 2.5rem 0;
+}
+
+.mascot {
+  display: block;
+  width: 58%;
+  margin: 0 auto;
+}
+
+.mascot-body {
+  fill: #1c1a14;
+}
+
+.mascot-face {
+  fill: #ffc42e;
+  transition: transform 200ms ease-out;
+}
+
+.mascot-eye,
+.mascot-mouth {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 200ms ease-out;
+}
+
+.mascot-mouth {
+  transform-origin: top;
+}
+
+.mascot.look .mascot-mouth {
+  transform: scale(0.8, 0.6);
+}
+
+.mascot.hide .mascot-eye {
+  transform: scale(1.4, 0.25);
+}
+
+.mascot.hide .mascot-mouth {
+  transform: scale(0.5, 0.25);
+}
+
+.auth-scene .bubble {
+  position: absolute;
+  margin: 0;
+  padding: 0.65rem 1.1rem;
+  font-weight: 500;
+  color: #1c1a14;
+  background-color: #fff;
+  box-shadow: 0 6px 16px rgb(92 60 0 / 16%);
+  animation: bubble-in 450ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+.auth-scene .one {
+  left: 0;
+  top: 12%;
+  border-bottom-right-radius: 4px;
+}
+
+.auth-scene .two {
+  right: -12%;
+  top: 44%;
+  border-bottom-left-radius: 4px;
+  animation-delay: 250ms;
+}
+
+.auth-scene .three {
+  left: 2%;
+  bottom: 12%;
+  border-top-right-radius: 4px;
+  animation-delay: 500ms;
+}
+
+.auth-scene .heart {
+  right: 16%;
+  bottom: 8%;
+  padding: 0.6rem;
+  border-radius: 50%;
+  font-size: 1.5rem;
+  line-height: 0;
+  color: #d92c46;
+  animation-delay: 750ms;
+}
+
+@keyframes bubble-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.85);
+  }
+}
+
+.auth-main {
+  position: relative;
+  display: grid;
+  align-items: center;
+  background-color: var(--surface);
+}
+
+.auth-theme {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.25rem;
+}
+
+.auth-form {
+  width: 100%;
+  max-width: 430px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+
+.auth-title {
+  margin-bottom: 0.25rem;
+  font-size: 1.9rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.auth-error {
+  padding: 0.7rem 0.9rem;
+  border-radius: 10px;
+  color: var(--heart);
+  background-color: color-mix(in srgb, var(--heart) 10%, var(--surface));
+}
+
+.btn-lg {
+  --bs-btn-padding-y: 0.8rem;
+  --bs-btn-font-size: 1rem;
+  --bs-btn-border-radius: 12px;
+}
+
+/* An input with an icon at the start (and a button at the end for passwords) */
+.field {
+  position: relative;
+}
+
+.field > svg {
+  position: absolute;
+  top: 50%;
+  left: 0.95rem;
+  transform: translateY(-50%);
+  font-size: 1.25rem;
+  color: var(--bs-secondary-color);
+}
+
+.field:focus-within > svg {
+  color: var(--link);
+}
+
+.field .form-control {
+  height: 50px;
+  padding-left: 2.9rem;
+  border-radius: 12px;
+}
+
+.field .form-control[name="password"] {
+  padding-right: 3.2rem;
+}
+
+.field .btn-icon {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+}
+
+/* On phones the mascot sits beside the title, above the form */
+@media (max-width: 767px) {
+  .auth {
+    display: block;
+    background-color: var(--surface);
+  }
+
+  .auth-side {
+    display: grid;
+    grid-template-columns: 1fr 120px;
+    align-items: center;
+    gap: 0.5rem 1rem;
+    padding: 1.5rem 1.5rem 3rem;
+  }
+
+  .auth-side h2 {
+    font-size: 1.35rem;
+  }
+
+  .auth-scene {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    width: 120px;
+    padding: 0;
+  }
+
+  .auth-scene .bubble {
+    display: none;
+  }
+
+  .mascot {
+    width: 100%;
+  }
+
+  .auth-main {
+    z-index: 2;
+    margin-top: -1.5rem;
+    border-radius: 24px 24px 0 0;
+  }
+
+  .auth-form {
+    padding-top: 1.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-toast,
+  .auth-scene .bubble,
+  .post-action.liked svg {
+    animation: none;
+  }
+}

@@ -1,0 +1,80 @@
+# Yapp
+
+Full-Stack Social Media Platform.
+
+AMIT Learning final project. Users can register, write posts, like, comment, edit their
+profile, chat, search and get notifications.
+
+- **Backend:** Node.js, Express, MongoDB, Mongoose, JWT, bcrypt, Joi, Multer, Nodemailer
+- **Frontend:** React (Vite), Redux Toolkit, React Router DOM, Axios, Bootstrap
+
+## How to run
+
+You need Node.js and a running MongoDB.
+
+**Backend** (http://localhost:3000)
+
+```bash
+cd backend
+npm install
+cp .env.example .env   # then write your own JWT_SECRET
+npm run dev
+```
+
+**Frontend** (http://localhost:5173), in a second terminal
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Welcome emails are optional. Create a test account on https://ethereal.email and put its
+user and password in `backend/.env`. If they are empty the app works without emails.
+
+## Folders
+
+```
+backend/
+  index.js        starts the app and connects the routes
+  config/         database connection and Multer
+  models/         Mongoose schemas
+  routes/         the URLs
+  controllers/    the logic of every URL
+  middleware/     token check, validation, logger, errors
+  validation/     Joi schemas
+  utils/          small helpers (mail, notification, save and delete images)
+
+frontend/src/
+  api/            Axios settings
+  Redux/          store and slices
+  Components/     reusable parts (Navbar, PostCard, Comments, ...)
+  Pages/          one file for every page
+```
+
+## API
+
+Every route except register and login needs `Authorization: Bearer <token>`.
+
+| Method | URL | Description |
+|---|---|---|
+| POST | /api/auth/register | Create an account |
+| POST | /api/auth/login | Login |
+| GET | /api/users/:id | Get a profile |
+| PUT | /api/users/me | Edit my profile (name, bio, avatar) |
+| GET | /api/posts?page=1&limit=10&user=&tag= | Get posts, with pagination and filters |
+| POST | /api/posts | Create a post (content, tags, image) |
+| GET | /api/posts/:id | Get one post |
+| PUT | /api/posts/:id | Edit my post |
+| DELETE | /api/posts/:id | Delete my post |
+| PUT | /api/posts/:id/like | Like / unlike |
+| GET | /api/posts/:id/comments | Get comments |
+| POST | /api/posts/:id/comments | Add a comment |
+| GET | /api/conversations | My conversations |
+| POST | /api/conversations | Start a conversation (userId) |
+| GET | /api/conversations/:id/messages | Get messages |
+| POST | /api/conversations/:id/messages | Send a message |
+| GET | /api/notifications | My notifications and unread count |
+| PUT | /api/notifications/read | Mark all as read |
+| PUT | /api/notifications/:id/read | Mark one as read |
+| GET | /api/search?q=word | Search users and posts |
