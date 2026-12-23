@@ -861,6 +861,27 @@ a.mention {
   background-color: var(--soft);
 }
 
+/* Fills the row, the follow back button and the dot stay beside it */
+.notification-link {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 0.8rem;
+  min-width: 0;
+  color: inherit;
+  overflow-wrap: anywhere;
+}
+
+.notification-link:hover {
+  color: inherit;
+}
+
+.follow-back {
+  flex-shrink: 0;
+  padding: 0.4rem 0.75rem;
+  font-size: 0.85rem;
+}
+
 /* A small icon on the picture shows the notification type */
 .notification-avatar {
   position: relative;

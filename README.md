@@ -81,7 +81,7 @@ Every route except register and login needs `Authorization: Bearer <token>`.
 | POST | /api/auth/login | Login |
 | GET | /api/users?q=word | Suggest users for a mention |
 | GET | /api/users/:id | Get a profile and its numbers (posts, followers, following) |
-| PUT | /api/users/:id/follow | Follow / unfollow |
+| PUT | /api/users/:id/follow | Follow / unfollow (send `{ follow: true }` to only follow, used by "Follow back") |
 | GET | /api/users/:id/followers | People who follow this user |
 | GET | /api/users/:id/following | People this user follows |
 | PUT | /api/users/me | Edit my profile (name, bio, avatar, banner, removeBanner) |

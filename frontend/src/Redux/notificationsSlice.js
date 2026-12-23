@@ -20,6 +20,12 @@ export const notificationsSlice = createSlice({
         state.unreadCount--;
       }
     },
+    // A person can have more than one notification in the list
+    setFollowing: (state, action) => {
+      state.items.forEach((item) => {
+        if (item.type === "follow" && item.sender._id === action.payload) item.isFollowing = true;
+      });
+    },
     markAllAsRead: (state) => {
       state.items.forEach((item) => {
         item.isRead = true;

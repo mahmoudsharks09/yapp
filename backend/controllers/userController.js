@@ -48,7 +48,8 @@ const getProfile = async (req, res, next) => {
   }
 };
 
-// Follow the user, or unfollow if I already follow them
+// Follow the user, or unfollow if I already follow them.
+// "Follow back" sends { follow: true }, so it never unfollows by mistake
 const toggleFollow = async (req, res, next) => {
   try {
     const follower = req.user.id;
@@ -61,10 +62,11 @@ const toggleFollow = async (req, res, next) => {
     }
 
     const pair = { follower, following: user._id };
-    const { deletedCount } = await Follow.deleteOne(pair);
+    const keep = req.body?.follow === true && (await Follow.exists(pair));
+    const { deletedCount } = keep ? { deletedCount: 0 } : await Follow.deleteOne(pair);
     if (deletedCount) {
       await Notification.deleteOne({ type: 'follow', recipient: user._id, sender: follower });
-    } else {
+    } else if (!keep) {
       await Follow.create(pair);
       await createNotification({ recipient: user._id, sender: follower, type: 'follow' });
     }

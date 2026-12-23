@@ -1,7 +1,15 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
-import { TbAt, TbBell, TbHeartFilled, TbMessageCircleFilled, TbSend, TbUserPlus } from "react-icons/tb";
-import api from "../api/api";
+import {
+  TbAt,
+  TbBell,
+  TbHeartFilled,
+  TbMessageCircleFilled,
+  TbSend,
+  TbUserPlus,
+} from "react-icons/tb";
+import api, { getErrorMessage } from "../api/api";
 import { notificationsSlice } from "../Redux/notificationsSlice";
 import Avatar from "../Components/Avatar";
 import Empty from "../Components/Empty";
@@ -33,10 +41,25 @@ const getLink = (item) => {
 const Notifications = () => {
   const { items, unreadCount } = useSelector((state) => state.notifications);
   const dispatch = useDispatch();
+  const [savingId, setSavingId] = useState(""); // the notification whose follow request is running
+  const [error, setError] = useState("");
 
   const handleOpen = (id) => {
     dispatch(notificationsSlice.actions.markAsRead(id));
     api.put(`/notifications/${id}/read`).catch((err) => console.log(err));
+  };
+
+  const handleFollowBack = (item) => {
+    setSavingId(item._id);
+    setError("");
+    api
+      .put(`/users/${item.sender._id}/follow`, { follow: true })
+      .then(() => {
+        dispatch(notificationsSlice.actions.setFollowing(item.sender._id));
+        handleOpen(item._id);
+      })
+      .catch((err) => setError(getErrorMessage(err)))
+      .finally(() => setSavingId(""));
   };
 
   const handleReadAll = () => {
@@ -54,6 +77,11 @@ const Notifications = () => {
           </button>
         )}
       </div>
+      {error && (
+        <p className="text-danger" role="alert">
+          {error}
+        </p>
+      )}
       {items.length === 0 && (
         <Empty
           icon={TbBell}
@@ -63,22 +91,37 @@ const Notifications = () => {
       {items.length > 0 && (
         <div className="card p-2">
           {items.map((item) => (
-            <Link
-              key={item._id}
-              to={getLink(item)}
-              className="list-row"
-              onClick={() => handleOpen(item._id)}
-            >
-              <div className={`notification-avatar ${item.type}`}>
-                <Avatar user={item.sender} size={48} />
-                <span>{ICONS[item.type]}</span>
-              </div>
-              <div>
-                <span className="fw-semibold">{item.sender.name}</span> {TEXTS[item.type]}
-                <div className="small text-secondary">{timeAgo(item.createdAt)}</div>
-              </div>
+            <div key={item._id} className="list-row">
+              <Link
+                to={getLink(item)}
+                className="notification-link"
+                onClick={() => handleOpen(item._id)}
+              >
+                <div className={`notification-avatar ${item.type}`}>
+                  <Avatar user={item.sender} size={48} />
+                  <span>{ICONS[item.type]}</span>
+                </div>
+                <div>
+                  <span className="fw-semibold">{item.sender.name}</span> {TEXTS[item.type]}
+                  <div className="small text-secondary">{timeAgo(item.createdAt)}</div>
+                </div>
+              </Link>
+              {/* The button is outside the link, so pressing it doesn't open the profile */}
+              {item.type === "follow" &&
+                (item.isFollowing ? (
+                  <span className="small text-secondary flex-shrink-0">Following</span>
+                ) : (
+                  <button
+                    className="btn btn-primary follow-back"
+                    disabled={savingId === item._id}
+                    aria-label={`Follow ${item.sender.name} back`}
+                    onClick={() => handleFollowBack(item)}
+                  >
+                    Follow back
+                  </button>
+                ))}
               {!item.isRead && <span className="dot" role="img" aria-label="New"></span>}
-            </Link>
+            </div>
           ))}
         </div>
       )}
