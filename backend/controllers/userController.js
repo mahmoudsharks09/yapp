@@ -23,6 +23,10 @@ const updateProfile = async (req, res, next) => {
 
     user.name = req.body.name;
     user.bio = req.body.bio;
+    if (req.body.removeBanner) {
+      await deleteImage(user.banner);
+      user.banner = '';
+    }
     // req.files is missing when the request has no images
     for (const field of ['avatar', 'banner']) {
       const file = req.files?.[field]?.[0];

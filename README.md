@@ -80,7 +80,7 @@ Every route except register and login needs `Authorization: Bearer <token>`.
 | POST | /api/auth/register | Create an account |
 | POST | /api/auth/login | Login |
 | GET | /api/users/:id | Get a profile |
-| PUT | /api/users/me | Edit my profile (name, bio, avatar, banner) |
+| PUT | /api/users/me | Edit my profile (name, bio, avatar, banner, removeBanner) |
 | GET | /api/posts?page=1&limit=10&user=&tag= | Get posts, with pagination and filters |
 | POST | /api/posts | Create a post (content, tags, image) |
 | GET | /api/posts/:id | Get one post |

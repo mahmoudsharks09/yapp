@@ -3,21 +3,18 @@ import { useDispatch } from "react-redux";
 import api, { getErrorMessage } from "../api/api";
 import { authSlice } from "../Redux/authSlice";
 
-// Uploads a profile image as soon as it is chosen. field: "avatar" or "banner"
+// Uploads a profile image as soon as it is chosen, or removes the banner.
+// field: "avatar" or "banner"
 const useImageUpload = (field, user, onSaved) => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const dispatch = useDispatch();
 
-  const handleChange = (e) => {
-    const file = e.target.files[0];
-    if (!file) return;
-    e.target.value = ""; // so the same image can be chosen again
-
+  const save = (name, value) => {
     const data = new FormData();
     data.append("name", user.name);
     data.append("bio", user.bio);
-    data.append(field, file);
+    data.append(name, value);
 
     setLoading(true);
     setError("");
@@ -31,7 +28,18 @@ const useImageUpload = (field, user, onSaved) => {
       .finally(() => setLoading(false));
   };
 
-  return { loading, error, handleChange };
+  const handleChange = (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    e.target.value = ""; // so the same image can be chosen again
+    save(field, file);
+  };
+
+  const removeBanner = () => {
+    if (window.confirm("Remove your banner?")) save("removeBanner", true);
+  };
+
+  return { loading, error, handleChange, removeBanner };
 };
 
 export default useImageUpload;

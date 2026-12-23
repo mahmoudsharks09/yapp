@@ -567,8 +567,11 @@ a:hover {
 }
 
 .banner-upload label,
+.banner-upload button,
 .banner-upload p {
   margin: 0;
+  border: 0;
+  color: var(--bs-body-color);
   padding: 0.35rem 0.75rem;
   border-radius: 10px;
   font-size: 0.85rem;
@@ -577,14 +580,16 @@ a:hover {
   box-shadow: 0 1px 6px rgb(0 0 0 / 25%); /* visible on a white banner too */
 }
 
-.banner-upload label {
+.banner-upload label,
+.banner-upload button {
   display: flex;
   align-items: center;
   gap: 0.4rem;
   cursor: pointer;
 }
 
-.banner-upload label:hover {
+.banner-upload label:hover,
+.banner-upload button:hover {
   background-color: var(--soft);
 }
 
